@@ -16,6 +16,7 @@ def load_config(path: Path | str | None = None) -> dict:
         "student_name": "____________________",
         "group": "24О2",
         "university": "____________________",
+        "department": "",
         "teacher": "____________________",
         "city": "",
         "year": 2026,

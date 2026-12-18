@@ -36,6 +36,7 @@ def main() -> None:
     parser.add_argument("--student", default=None, help="ФИО студента")
     parser.add_argument("--group", default=None, help="группа")
     parser.add_argument("--university", default=None, help="название учебного заведения")
+    parser.add_argument("--department", default=None, help="кафедра/специальность/отделение")
     parser.add_argument("--teacher", default=None, help="ФИО преподавателя")
     parser.add_argument("--city", default=None, help="город")
     parser.add_argument("--year", type=int, default=None, help="год")
@@ -47,8 +48,8 @@ def main() -> None:
     cfg = load_config()
     updates = {
         "k": args.k, "student_name": args.student, "group": args.group,
-        "university": args.university, "teacher": args.teacher, "city": args.city,
-        "year": args.year,
+        "university": args.university, "department": args.department,
+        "teacher": args.teacher, "city": args.city, "year": args.year,
     }
     for key, val in updates.items():
         if val is not None:

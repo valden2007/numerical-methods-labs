@@ -5,8 +5,8 @@
   "basic": {
     "eq": {
       "parity": "чётное",
-      "f": "<function make_equation.<locals>.<lambda> at 0x00000270226DEAC0>",
-      "exact": "<function make_equation.<locals>.<lambda> at 0x00000270226DEB60>",
+      "f": "<function make_equation.<locals>.<lambda> at 0x00000257958328E0>",
+      "exact": "<function make_equation.<locals>.<lambda> at 0x0000025795832980>",
       "y0": 2.0,
       "equation": "y' = -y + 5x",
       "exact_expr": "y(x) = 7e^(-x) + 5(x - 1)"
@@ -30,8 +30,8 @@
   "improved": {
     "eq": {
       "parity": "чётное",
-      "f": "<function make_equation.<locals>.<lambda> at 0x00000270226DEC00>",
-      "exact": "<function make_equation.<locals>.<lambda> at 0x00000270226DECA0>",
+      "f": "<function make_equation.<locals>.<lambda> at 0x0000025795832A20>",
+      "exact": "<function make_equation.<locals>.<lambda> at 0x0000025795832AC0>",
       "y0": 2.0,
       "equation": "y' = -y + 5x",
       "exact_expr": "y(x) = 7e^(-x) + 5(x - 1)"
@@ -55,8 +55,8 @@
   "rk4": {
     "eq": {
       "parity": "чётное",
-      "f": "<function make_equation.<locals>.<lambda> at 0x00000270226DED40>",
-      "exact": "<function make_equation.<locals>.<lambda> at 0x00000270226DEDE0>",
+      "f": "<function make_equation.<locals>.<lambda> at 0x0000025795832B60>",
+      "exact": "<function make_equation.<locals>.<lambda> at 0x0000025795832C00>",
       "y0": 2.0,
       "equation": "y' = -y + 5x",
       "exact_expr": "y(x) = 7e^(-x) + 5(x - 1)"

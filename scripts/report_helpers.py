@@ -125,7 +125,8 @@ def add_title_page(doc: Document, cfg: dict, lab_number: int, title: str) -> Non
     year = cfg.get("year", 2026)
 
     centered(university, 12)
-    centered("Кафедра ________________________________", 12, space_after=6)
+    department = cfg.get("department") or "Кафедра ________________________________"
+    centered(department, 12, space_after=6)
     for _ in range(5):
         centered("", 12)
     centered("ОТЧЁТ", 20, bold=True, space_after=6)
