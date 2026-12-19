@@ -4,7 +4,7 @@
     "case": 1,
     "a": 0.0,
     "b": 2.0,
-    "f": "<function get_case.<locals>.<lambda> at 0x00000144E6807600>",
+    "f": "<function get_case.<locals>.<lambda> at 0x000001890D507600>",
     "expr": "x^3 + kx + 1",
     "interval": "[0; 2]",
     "exact": 26.0,
