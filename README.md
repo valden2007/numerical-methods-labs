@@ -1,6 +1,8 @@
 # Численные методы — лабораторные работы №2–№5 (отчёты на 4 балла)
 
-**Расположение репозитория:** `C:\Users\PC\numerical-methods-labs`
+**Репозиторий:** https://github.com/valden2007/numerical-methods-labs  
+**Сайт с отчётами (GitHub Pages):** https://valden2007.github.io/numerical-methods-labs/  
+**Локальная папка:** `C:\Users\PC\numerical-methods-labs`
 
 Лабораторные работы **№1 и №6 сданы письменно** и в этот репозиторий не входят.
 В репозитории выполнены **4 работы с программами на Python**:
