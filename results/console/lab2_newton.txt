@@ -1,0 +1,5 @@
+PS C:\Users\PC\numerical-methods-labs> python labs/lab2_root_finding/newton.py --k 10
+Метод касательных (Ньютона), k = 10
+Найденный корень: x* = 1.1580849230
+Количество итераций: 6
+f(x*) = 0.000e+00

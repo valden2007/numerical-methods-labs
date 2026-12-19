@@ -18,15 +18,14 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from common.config import CONFIG_PATH, load_config
-from scripts import report_lab1, report_lab2, report_lab3, report_lab4, report_lab5, report_lab6
+from scripts import report_lab2, report_lab3, report_lab4, report_lab5
+from scripts.make_screenshots import make_all as make_screenshots
 
 BUILDERS = {
-    1: ("Lab1_errors_report.docx", report_lab1.build),
     2: ("Lab2_root_finding_report.docx", report_lab2.build),
     3: ("Lab3_slae_report.docx", report_lab3.build),
     4: ("Lab4_interpolation_report.docx", report_lab4.build),
     5: ("Lab5_integration_report.docx", report_lab5.build),
-    6: ("Lab6_ode_report.docx", report_lab6.build),
 }
 
 
@@ -40,8 +39,8 @@ def main() -> None:
     parser.add_argument("--teacher", default=None, help="ФИО преподавателя")
     parser.add_argument("--city", default=None, help="город")
     parser.add_argument("--year", type=int, default=None, help="год")
-    parser.add_argument("--labs", type=int, nargs="+", default=[1, 2, 3, 4, 5, 6],
-                        choices=[1, 2, 3, 4, 5, 6], help="номера собираемых работ")
+    parser.add_argument("--labs", type=int, nargs="+", default=[2, 3, 4, 5],
+                        choices=[2, 3, 4, 5], help="номера собираемых работ (ЛР1 и ЛР6 сданы письменно)")
     parser.add_argument("--no-save-config", action="store_true", help="не сохранять параметры в config.json")
     args = parser.parse_args()
 
@@ -67,6 +66,9 @@ def main() -> None:
     results_dir.mkdir(exist_ok=True)
 
     print(f"Сборка отчётов: k = {k}, группа = {cfg.get('group')}, студент = {cfg.get('student_name')}")
+    print("Генерация скриншотов выполнения программ...")
+    shots = make_screenshots(k, args.labs)
+    print(f"  Создано скриншотов: {len(shots)}")
     for num in args.labs:
         filename, builder = BUILDERS[num]
         t0 = time.time()

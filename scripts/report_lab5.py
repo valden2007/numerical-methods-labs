@@ -216,6 +216,13 @@ def build(k: int, cfg: dict, out_path: str | Path) -> dict:
               "формулы и выводит результаты и таблицу сходимости:")
     code_block(doc, code_path.read_text(encoding="utf-8"), font_size=8)
 
+    h2(doc, "4.8. Скриншот выполнения программы")
+    para(doc, "Ниже приведён скриншот реального запуска программы в консоли Windows PowerShell "
+              f"для варианта k = {k}. Видны найденные значения интеграла, погрешности, таблица сходимости "
+              "и узлы квадратуры Гаусса—Лежандра.")
+    add_figure(doc, ROOT / "figures" / "screenshots" / "lab5_integration.png",
+               "Рисунок 2 — Скриншот выполнения программы численного интегрирования", width_cm=15.5)
+
     h1(doc, "5. Вывод")
     para(doc, f"В работе вычислен определённый интеграл ∫_{c['interval']} ({c['expr']}) dx при k = {k}. "
               f"Точное значение равно {exact:.10f}. Метод трапеций при n = 10 дал {res['trapezoid']['value']:.10f} "

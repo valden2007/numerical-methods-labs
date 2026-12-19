@@ -1,0 +1,5 @@
+PS C:\Users\PC\numerical-methods-labs> python labs/lab2_root_finding/chord.py --k 10
+Метод хорд, k = 10
+Найденный корень: x* = 1.1580850372
+Количество итераций: 10
+f(x*) = 5.919e-07

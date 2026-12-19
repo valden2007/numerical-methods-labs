@@ -154,6 +154,8 @@ def build(k: int, cfg: dict, out_path: str | Path) -> dict:
     para(doc, "Матрица действительно единичная, что подтверждает свойство lᵢ(xₖ) = δᵢₖ.")
     para(doc, "Код программы для многочлена Лагранжа:")
     code_block(doc, code_paths[0].read_text(encoding="utf-8"), font_size=8)
+    add_figure(doc, ROOT / "figures" / "screenshots" / "lab4_lagrange.png",
+               "Рисунок 1 — Скриншот выполнения программы для многочлена Лагранжа", width_cm=15.5)
 
     h2(doc, "4.2. Интерполяционный многочлен Ньютона через разделённые разности")
     para(doc, "Составим таблицу разделённых разностей. В первом столбце стоят значения yᵢ = f[xᵢ], "
@@ -179,6 +181,8 @@ def build(k: int, cfg: dict, out_path: str | Path) -> dict:
                  f"({newt['terms'][2]:.10f}) + ({newt['terms'][3]:.10f}) = {newt['value']:.10f}")
     para(doc, "Код программы для многочлена Ньютона:")
     code_block(doc, code_paths[1].read_text(encoding="utf-8"), font_size=8)
+    add_figure(doc, ROOT / "figures" / "screenshots" / "lab4_newton.png",
+               "Рисунок 2 — Скриншот выполнения программы для многочлена Ньютона", width_cm=15.5)
 
     h2(doc, "4.3. Сравнение результатов и проверка на тестовом наборе")
     para(doc, f"Значение многочлена Лагранжа: L₃(x*) = {lag['value']:.10f}. "
@@ -194,7 +198,9 @@ def build(k: int, cfg: dict, out_path: str | Path) -> dict:
     ]
     add_table(doc, ["Метод", "Полученное значение", "Ожидаемое значение"], rows,
               widths=[4.0, 4.5, 4.5], font_size=10)
-    add_figure(doc, fig_path, "Рисунок 1 — Интерполяционный многочлен, узлы и контрольная точка x*",
+    add_figure(doc, ROOT / "figures" / "screenshots" / "lab4_run_all.png",
+               "Рисунок 3 — Скриншот сводного запуска обеих программ и тестового примера", width_cm=15.5)
+    add_figure(doc, fig_path, "Рисунок 4 — Интерполяционный многочлен, узлы и контрольная точка x*",
                width_cm=14.5)
 
     h1(doc, "5. Вывод")

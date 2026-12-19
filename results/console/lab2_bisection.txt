@@ -1,0 +1,5 @@
+PS C:\Users\PC\numerical-methods-labs> python labs/lab2_root_finding/bisection.py --k 10
+Метод половинного деления, k = 10
+Найденный корень: x* = 1.1580858231
+Количество итераций: 20
+f(x*) = 4.666e-06

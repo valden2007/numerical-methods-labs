@@ -121,6 +121,9 @@ def build(k: int, cfg: dict, out_path: str | Path) -> list[dict]:
             for rec in r0["history"]]
     add_table(doc, ["m", "x₁⁽ᵐ⁾", "x₂⁽ᵐ⁾", "x₃⁽ᵐ⁾", "maxᵢ |Δxᵢ|"],
               rows, widths=[1.2, 3.2, 3.2, 3.2, 3.0], font_size=9.5)
+    add_figure(doc, ROOT / "figures" / "screenshots" / "lab3_jacobi.png",
+               "Рисунок 1 — Скриншот выполнения программы 1 (метод простой итерации)",
+               width_cm=15.5)
 
     h2(doc, "4.2. Программа 2. Метод Зейделя")
     para(doc, "Алгоритм: на каждом шаге запоминаем старый вектор; затем последовательно обновляем x₁, "
@@ -136,6 +139,9 @@ def build(k: int, cfg: dict, out_path: str | Path) -> list[dict]:
             for rec in r1["history"]]
     add_table(doc, ["m", "x₁⁽ᵐ⁾", "x₂⁽ᵐ⁾", "x₃⁽ᵐ⁾", "maxᵢ |Δxᵢ|"],
               rows, widths=[1.2, 3.2, 3.2, 3.2, 3.0], font_size=9.5)
+    add_figure(doc, ROOT / "figures" / "screenshots" / "lab3_seidel.png",
+               "Рисунок 2 — Скриншот выполнения программы 2 (метод Зейделя)",
+               width_cm=15.5)
 
     h2(doc, "4.3. Сравнение результатов и проверка")
     para(doc, "Точное решение системы (найденное, например, методом Гаусса) и сравнение с ним:")
@@ -152,7 +158,9 @@ def build(k: int, cfg: dict, out_path: str | Path) -> list[dict]:
               f"по модулю не превышают {max_res_all:.3e}, что подтверждает правильность решения. Метод "
               f"Зейделя потребовал {results[1]['iterations']} итераций против {results[0]['iterations']} "
               "у метода простой итерации, так как сразу использует обновлённые компоненты вектора.")
-    add_figure(doc, fig_path, "Рисунок 1 — Зависимость максимального изменения компонент от номера итерации",
+    add_figure(doc, ROOT / "figures" / "screenshots" / "lab3_run_all.png",
+               "Рисунок 3 — Скриншот сводного запуска обоих методов", width_cm=15.5)
+    add_figure(doc, fig_path, "Рисунок 4 — Зависимость максимального изменения компонент от номера итерации",
                width_cm=14.5)
 
     h1(doc, "5. Вывод")
