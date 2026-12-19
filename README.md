@@ -5,12 +5,12 @@
 Лабораторные работы **№1 и №6 сданы письменно** и в этот репозиторий не входят.
 В репозитории выполнены **4 работы с программами на Python**:
 
-| № | Лабораторная работа | Отчёт | Скриншоты выполнения |
-|---|---|---|---|
-| 2 | Методы уточнения корней: бисекция, простая итерация, хорды, Ньютон | `reports/Lab2_root_finding_report.docx` | `figures/screenshots/lab2_*.png` |
-| 3 | Решение СЛАУ методами простой итерации (Якоби) и Зейделя | `reports/Lab3_slae_report.docx` | `figures/screenshots/lab3_*.png` |
-| 4 | Интерполирование функций многочленами Лагранжа и Ньютона | `reports/Lab4_interpolation_report.docx` | `figures/screenshots/lab4_*.png` |
-| 5 | Численное интегрирование: трапеции, Симпсон, Гаусс—Лежандр | `reports/Lab5_integration_report.docx` | `figures/screenshots/lab5_*.png` |
+| № | Лабораторная работа | Отчёт DOCX | Отчёт PDF | Скриншоты выполнения |
+|---|---|---|---|---|
+| 2 | Методы уточнения корней: бисекция, простая итерация, хорды, Ньютон | `reports/Lab2_root_finding_report.docx` | `reports/pdf/Lab2_root_finding_report.pdf` | `figures/screenshots/lab2_*.png` |
+| 3 | Решение СЛАУ методами простой итерации (Якоби) и Зейделя | `reports/Lab3_slae_report.docx` | `reports/pdf/Lab3_slae_report.pdf` | `figures/screenshots/lab3_*.png` |
+| 4 | Интерполирование функций многочленами Лагранжа и Ньютона | `reports/Lab4_interpolation_report.docx` | `reports/pdf/Lab4_interpolation_report.pdf` | `figures/screenshots/lab4_*.png` |
+| 5 | Численное интегрирование: трапеции, Симпсон, Гаусс—Лежандр | `reports/Lab5_integration_report.docx` | `reports/pdf/Lab5_integration_report.pdf` | `figures/screenshots/lab5_*.png` |
 
 ## Вариант и титульные листы
 
@@ -47,6 +47,7 @@
 numerical-methods-labs/
 ├── config.json                  # вариант k, ФИО, группа, вуз, преподаватель, город
 ├── reports/                     # готовые отчёты DOCX (ЛР2–ЛР5)
+│   └── pdf/                     # те же отчёты в PDF (для отправки преподавателю)
 ├── figures/
 │   ├── lab2_function.png
 │   ├── lab2_convergence.png
@@ -89,8 +90,14 @@ python scripts/build_all.py --k 10 `
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\capture_real_screenshots.ps1 -K 10
 ```
 
-После `build_all.py` обновляются `reports/*.docx` и `results/lab*_result.json`;
-реальные скриншоты `figures/screenshots/*.png` уже лежат в репозитории.
+После `build_all.py` обновляются `reports/*.docx`, PDF-копии в `reports/pdf/*.pdf`
+и `results/lab*_result.json`; реальные скриншоты `figures/screenshots/*.png` уже лежат в репозитории.
+
+Только PDF из готовых DOCX:
+
+```powershell
+python scripts/docx_to_pdf.py
+```
 
 ## Запуск программ вручную
 

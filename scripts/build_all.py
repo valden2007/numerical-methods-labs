@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
 
 from common.config import CONFIG_PATH, load_config
 from scripts import report_lab2, report_lab3, report_lab4, report_lab5
+from scripts.docx_to_pdf import convert_all as convert_all_to_pdf
 
 BUILDERS = {
     2: ("Lab2_root_finding_report.docx", report_lab2.build),
@@ -93,6 +94,8 @@ def main() -> None:
             json.dump(slim(res), fh, ensure_ascii=False, indent=2, default=str)
             fh.write("\n")
         print(f"  ЛР №{num}: {out_path.relative_to(ROOT)}  ({time.time() - t0:.2f} с)")
+    pdf_paths = convert_all_to_pdf()
+    print(f"PDF-версии: {len(pdf_paths)} файлов в reports/pdf/")
     print("Готово.")
 
 
