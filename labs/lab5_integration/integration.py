@@ -162,7 +162,9 @@ def main() -> None:
     print(f"  Гаусс    (n={res['gauss']['n']}): {res['gauss']['value']:.10f}, погрешность {res['gauss']['abs_error']:.3e}")
     print("\nСходимость:")
     for name, label in [("trapezoid", "Трапеции"), ("simpson", "Симпсон"), ("gauss", "Гаусс")]:
-        print(f"  {label}: " + ", ".join(f"n={n}: {v:.8f} (err={abs(v-c['exact']):.2e})" for n, v in res["convergence"][name]))
+        print(f"  {label}:")
+        for n, v in res["convergence"][name]:
+            print(f"    n={n:<2}: I={v:.8f}, |err|={abs(v - c['exact']):.2e}")
     print("\nУзлы и веса Гаусса:")
     for ti, Ai, xi in zip(res["gauss_details"]["nodes_t"], res["gauss_details"]["weights"], res["gauss_details"]["nodes_x"]):
         print(f"  t={ti:+.10f}, A={Ai:.10f}, x={xi:.10f}")

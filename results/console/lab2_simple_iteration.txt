@@ -1,5 +1,0 @@
-PS C:\Users\PC\numerical-methods-labs> python labs/lab2_root_finding/simple_iteration.py --k 10
-Метод простой итерации, k = 10
-Найденный корень: x* = 1.1580845821
-Количество итераций: 28
-f(x*) = -1.767e-06

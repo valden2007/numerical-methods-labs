@@ -36,8 +36,10 @@
 - графики (функции, сходимости, интерполяции, подынтегральной функции);
 - итоговый вывод.
 
-Скриншоты сделаны по реальному выводу программ: текст запусков сохранён в `results/console/*.txt`,
-а изображения в стиле окна Windows PowerShell — в `figures/screenshots/*.png`.
+Скриншоты — **настоящие снимки экрана Windows Terminal** с реальным запуском команд
+(`python labs/... --k 10`) и выводом программ. В кадре только окно терминала (без рабочего стола,
+браузера и чата). Они лежат в `figures/screenshots/*.png` и встроены в отчёты DOCX.
+Пересоздать их на рабочем столе Windows можно скриптом `scripts/capture_real_screenshots.ps1`.
 
 ## Структура репозитория
 
@@ -51,16 +53,15 @@ numerical-methods-labs/
 │   ├── lab3_convergence.png
 │   ├── lab4_interpolation.png
 │   ├── lab5_integral.png
-│   └── screenshots/             # скриншоты выполнения кода (PNG)
+│   └── screenshots/             # настоящие скриншоты запуска в Windows Terminal (PNG)
 ├── labs/
 │   ├── lab2_root_finding/       # bisection.py, simple_iteration.py, chord.py, newton.py
 │   ├── lab3_slae/               # simple_iteration.py, seidel.py
 │   ├── lab4_interpolation/      # lagrange.py, newton.py, task_data.py
 │   └── lab5_integration/        # integration.py
 ├── results/
-│   ├── console/                 # реальный текст запусков (для проверки скриншотов)
 │   └── lab2_result.json … lab5_result.json
-├── scripts/                     # сборка отчётов и генерация скриншотов
+├── scripts/                     # сборка отчётов и съёмка реальных скриншотов
 ├── tests/                       # автоматические проверки расчётов
 ├── requirements.txt
 └── README.md
@@ -84,11 +85,12 @@ python scripts/build_all.py --k 10 `
   --teacher "София Скрипникова" `
   --city "Москва"
 
-# Только скриншоты:
-python scripts/make_screenshots.py --k 10
+# Только настоящие скриншоты (на пару секунд откроется Windows Terminal):
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\capture_real_screenshots.ps1 -K 10
 ```
 
-После запуска обновляются `reports/*.docx`, `figures/screenshots/*.png` и `results/console/*.txt`.
+После `build_all.py` обновляются `reports/*.docx` и `results/lab*_result.json`;
+реальные скриншоты `figures/screenshots/*.png` уже лежат в репозитории.
 
 ## Запуск программ вручную
 

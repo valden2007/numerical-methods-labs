@@ -19,7 +19,6 @@ if str(ROOT) not in sys.path:
 
 from common.config import CONFIG_PATH, load_config
 from scripts import report_lab2, report_lab3, report_lab4, report_lab5
-from scripts.make_screenshots import make_all as make_screenshots
 
 BUILDERS = {
     2: ("Lab2_root_finding_report.docx", report_lab2.build),
@@ -66,9 +65,11 @@ def main() -> None:
     results_dir.mkdir(exist_ok=True)
 
     print(f"Сборка отчётов: k = {k}, группа = {cfg.get('group')}, студент = {cfg.get('student_name')}")
-    print("Генерация скриншотов выполнения программ...")
-    shots = make_screenshots(k, args.labs)
-    print(f"  Создано скриншотов: {len(shots)}")
+    shot_dir = ROOT / "figures" / "screenshots"
+    missing = [num for num in args.labs if not any(shot_dir.glob(f"lab{num}_*.png"))]
+    if missing:
+        print("ВНИМАНИЕ: нет скриншотов для ЛР " + ", ".join(map(str, missing)) +
+              ". Запустите scripts\\capture_real_screenshots.ps1")
     for num in args.labs:
         filename, builder = BUILDERS[num]
         t0 = time.time()
